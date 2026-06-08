@@ -25,7 +25,7 @@ description: >
 ### 執行爬蟲
 
 ```bash
-cd /Users/codingman/git/coolpc-skill
+cd ~/.claude/skills/coolpc
 python3 scraper.py --refresh
 ```
 
@@ -43,6 +43,7 @@ python3 scraper.py 2>/dev/null
 {
   "category": "處理器 CPU",
   "name": "Intel Core i5-14600K【現貨】",
+  "idx": 12,
   "price": 8990,
   "discount": 500,
   "final_price": 8490
@@ -172,7 +173,7 @@ def search(keyword):
 討論好搭配後，讓使用者用互動清單選好商品、自動開啟瀏覽器填入估價單：
 
 ```bash
-cd /Users/codingman/git/coolpc-skill/coolpc
+cd ~/.claude/skills/coolpc
 python3 picker.py
 ```
 
@@ -210,7 +211,7 @@ python3 picker.py
 
 | 情況 | 處理方式 |
 |------|---------|
-| SSL 憑證錯誤 | 已在 scraper.py 中跳過驗證，正常情況不會發生 |
+| SSL 憑證錯誤 | scraper.py 使用系統預設憑證驗證；若遇到請更新系統 CA 憑證後重試 |
 | 抓取逾時 | 重新執行 `python3 scraper.py --refresh` |
 | 商品名稱顯示 `#N` | 頁面結構異動，回報並使用快取資料繼續討論 |
 | 快取不存在 | 自動觸發 `--refresh` 重新抓取 |

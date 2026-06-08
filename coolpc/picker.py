@@ -163,21 +163,13 @@ def open_in_browser(selected: dict[str, dict]):
         print("  安裝方式：pip install playwright && playwright install chromium")
         return
 
-    # 建立 {cat_idx: option_value} 的對應
-    # 需要從 catalog 找回 idx
-    catalog = load_catalog()
-    # 建立 option_value → cat_idx 的反向查詢
-    # cat_idx 存在 item 的 'idx' 欄位，category 字串對應 select name
-
-    # 找出每個 category 的 nX 編號
-    # 做法：先抓頁面取得 category labels，建立 label→n 的 map
+    # 每個已選 item 的 'idx' 欄位即估價單 <option value>（由 scraper 寫入）
+    # 還需要 category 字串 → <select name=nX> 的對應，因此重抓一次頁面建立 label→n map
     import ssl
     import urllib.request
     import re
 
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
     req = urllib.request.Request(
         "https://coolpc.com.tw/evaluate.php",
         headers={"User-Agent": "Mozilla/5.0"},

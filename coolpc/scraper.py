@@ -27,8 +27,6 @@ def fetch_page() -> str:
         "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
     }
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30, context=ctx) as resp:
         raw = resp.read()
@@ -165,6 +163,7 @@ def full_catalog(html: str) -> list[dict]:
             records.append({
                 "category": cat_name,
                 "name": name,
+                "idx": i,
                 "price": price,
                 "discount": disc,
                 "final_price": price - disc,
